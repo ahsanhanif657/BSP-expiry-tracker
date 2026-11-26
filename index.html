@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0d7a5f">
+    <title>Bashir Sons Pharmacy — Cosmetics Expiry Tracker</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <!-- SheetJS Library for Excel Import/Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- Favicon (Base64 Locked) -->
+    <link rel="icon" href="data:image/png;base64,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" alt="Bashir Sons Logo" class="logo-img">
+            <div>
+                <h1>Bashir Sons Pharmacy</h1>
+                <p>Cosmetics Expiry Tracker — Shahkam, Lahore</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="today" id="todayLabel"></div>
+        </div>
+    </header>
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+        <button class="tab" data-tab="add">➕ Add Product</button>
+        <button class="tab" data-tab="all">📦 All Products</button>
+        <button class="tab" data-tab="reports">📄 Reports</button>
+        <button class="tab" data-tab="settings">⚙️ Settings</button>
+    </nav>
+    <main>
+        <!-- ================= DASHBOARD TAB ================= -->
+        <section id="tab-dashboard" class="tab-panel active">
+            <div class="banner" id="topBanner"></div>
+            <div class="stats" id="stats"></div>
+            
+            <div class="card">
+                <div class="card-head">
+                    <h2>⏰ Expiry Alerts — within <span id="alertMonthsLabel">5</span> months</h2>
+                    <label class="inline no-print">
+                        Alert before: <input type="number" id="alertMonths" min="1" max="24" value="5"> months
+                    </label>
+                </div>
+                <div id="alerts"></div>
+            </div>
+        </section>
+        <!-- ================= ADD PRODUCT TAB ================= -->
+        <section id="tab-add" class="tab-panel">
+            <div class="card">
+                <h2 id="formTitle">Add New Product</h2>
+                <form id="productForm">
+                    <div class="grid">
+                        <label>Product Name *
+                            <input id="f_name" required placeholder="e.g. Fair & Lovely Face Wash">
+                        </label>
+                        <label>Brand
+                            <input id="f_brand" placeholder="e.g. Fair & Lovely">
+                        </label>
+                        <label>Category
+                            <input id="f_category" list="catList" placeholder="e.g. Skincare">
+                            <datalist id="catList">
+                                <option>Skincare</option>
+                                <option>Makeup</option>
+                                <option>Haircare</option>
+                                <option>Fragrance</option>
+                                <option>Body Care</option>
+                                <option>Baby Care</option>
+                                <option>Men's Grooming</option>
+                                <option>Oral Care</option>
+                                <option>Other</option>
+                            </datalist>
+                        </label>
+                        <label>Batch No.
+                            <input id="f_batch" placeholder="e.g. B-2291">
+                        </label>
+                        <label>Quantity
+                            <input id="f_qty" type="number" min="0" value="1">
+                        </label>
+                        <label>Expiry (Month &amp; Year) *
+                            <input id="f_expiry" type="month" required>
+                        </label>
+                    </div>
+                    
+                    <label style="margin-top:12px">Barcode
+                        <div style="display:flex; gap:8px; margin-top:5px">
+                            <input id="f_barcode" placeholder="Scan or type barcode" style="margin:0">
+                            <button type="button" class="btn primary sm" id="scanBtn" style="white-space:nowrap">📷 Scan</button>
+                        </div>
+                    </label>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary" id="submitBtn">Save Product</button>
+                        <button type="button" class="btn" id="cancelEdit" style="display:none">Cancel Edit</button>
+                    </div>
+                    <p class="hint" id="formMsg"></p>
+                </form>
+            </div>
+        </section>
+        <!-- ================= ALL PRODUCTS TAB ================= -->
+        <section id="tab-all" class="tab-panel">
+            <div class="card">
+                <h2>All Products</h2>
+                
+                <!-- Advanced Filters -->
+                <div class="toolbar" style="margin-bottom:10px">
+                    <input type="search" id="search" placeholder="🔍 Search name / brand / batch / barcode">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="expired">Expired</option>
+                        <option value="expiring">Expiring soon</option>
+                        <option value="ok">Healthy</option>
+                        <option value="low-stock">Low Stock</option>
+                    </select>
+                    <select id="categoryFilter"><option value="">All Categories</option></select>
+                    <select id="brandFilter"><option value="">All Brands</option></select>
+                    <button class="btn sm" id="exportAll">⬇ CSV</button>
+                </div>
+                
+                <div id="allTable"></div>
+            </div>
+        </section>
+        <!-- ================= REPORTS TAB ================= -->
+        <section id="tab-reports" class="tab-panel">
+            <div class="card">
+                <!-- Print Header -->
+                <div class="print-header">
+                    <h1>Bashir Sons Pharmacy</h1>
+                    <p>Cosmetics Section — Shahkam, Lahore</p>
+                    <p>Generated on: <span id="printDate"></span></p>
+                    <hr style="border:1px solid #000; margin-bottom:15px">
+                </div>
+                <h2 class="no-print">Month-wise Expiry Report</h2>
+                <div class="toolbar no-print">
+                    <select id="reportMonth"><option value="">— select expiry month —</option></select>
+                    <button class="btn sm" id="exportReport">⬇ CSV</button>
+                    <button class="btn sm" id="exportExcelReport" style="background:#1d6f42; color:#fff; border-color:#1d6f42">📊 Excel</button>
+                    <button class="btn sm" id="printReport">🖨 Print / PDF</button>
+                    <button class="btn sm" id="waReport">💬 WhatsApp</button>
+                    <button class="btn sm" id="mailReport">✉️ Email</button>
+                </div>
+                <div id="reportTable"></div>
+            </div>
+        </section>
+        <!-- ================= SETTINGS TAB ================= -->
+        <section id="tab-settings" class="tab-panel">
+            <!-- Basic Settings -->
+            <div class="card">
+                <h2>⏰ Alert Settings</h2>
+                <div class="grid">
+                    <label>Months before expiry to alert:
+                        <input type="number" id="s_alert" min="1" max="24" value="5">
+                    </label>
+                    <label>Low Stock Limit (Low Stock Alert)
+                        <input type="number" id="s_low_stock" min="1" max="100" value="5">
+                    </label>
+                    <label>WhatsApp Number (with country code)
+                        <input id="s_wa" placeholder="923001234567">
+                    </label>
+                    <label>Manager Email (for reports)
+                        <input id="s_email" type="email" placeholder="manager@example.com">
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button class="btn primary" id="saveBasic">Save Settings</button>
+                </div>
+            </div>
+            <!-- Google Sheets Sync -->
+            <div class="card">
+                <h2>☁️ Google Sheets Sync</h2>
+                <div class="grid">
+                    <label>Apps Script Web App URL
+                        <input id="s_sheet" placeholder="https://script.google.com/macros/s/.../exec">
+                    </label>
+                    <label>Secret Token
+                        <input id="s_token" placeholder="BSP-SECRET-123">
+                    </label>
+                    <label style="align-self:end">Auto-sync
+                        <label class="inline" style="margin-top:8px; font-weight:400">
+                            <input type="checkbox" id="s_auto" style="width:auto; margin:0"> Sync to cloud on every change
+                        </label>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button class="btn primary" id="saveSheet">Save</button>
+                    <button class="btn" id="syncNow">🔄 Sync Now</button>
+                    <button class="btn" id="pullNow">⬇ Pull from Cloud</button>
+                </div>
+                <div class="status" id="sheetStatus"></div>
+            </div>
+            <!-- Firebase Sync -->
+            <div class="card">
+                <h2>🔥 Firebase Realtime Sync <span style="font-size:11px; color:var(--muted)">(optional)</span></h2>
+                <label>Firebase Config (JSON paste karein)
+                    <textarea id="s_fb" rows="7" placeholder='{
+  "apiKey": "...",
+  "authDomain": "...",
+  "projectId": "...",
+  "appId": "...",
+  "storeId": "bashir-sons-shahkam"
+}'></textarea>
+                </label>
+                <div class="form-actions">
+                    <button class="btn primary" id="saveFb">Save &amp; Connect</button>
+                    <button class="btn danger" id="stopFb">Disconnect</button>
+                </div>
+                <div class="status" id="fbStatus"></div>
+            </div>
+            <!-- Backup & Data (with Excel Import) -->
+            <div class="card no-print">
+                <h2>💾 Backup, Data &amp; Excel Import</h2>
+                <div class="toolbar" style="margin:0 0 10px 0">
+                    <button class="btn primary" id="importExcelBtn" style="background:#1d6f42; border-color:#1d6f42">📊 Import from Excel</button>
+                    <input type="file" id="importExcelFile" accept=".xlsx, .xls, .csv" style="display:none">
+                    
+                    <button class="btn" id="exportJson">💾 Backup (JSON)</button>
+                    <button class="btn" id="importBtn">📂 Restore Backup</button>
+                    <input type="file" id="importFile" accept=".json" style="display:none">
+                    
+                    <button class="btn danger" id="clearAll">🗑 Clear All Data</button>
+                    <button class="btn" id="installBtn" style="display:none">📲 Install App</button>
+                </div>
+                <p class="hint">Excel columns must be named: <b>Product Name, Brand, Category, Batch, Qty, Expiry, Barcode</b>. Data is stored in this browser and cloud (if sync is enabled).</p>
+            </div>
+        </section>
+    </main>
+    <!-- ================= BARCODE MODAL ================= -->
+    <div class="modal" id="scanModal">
+        <div class="box">
+            <h3 style="margin:0 0 10px; font-size:15px">📷 Barcode Scan</h3>
+            <video id="scanVideo" playsinline muted></video>
+            <div class="form-actions">
+                <button class="btn primary" id="scanClose" style="width:100%">Close</button>
+            </div>
+            <p class="hint" id="scanHint">Point camera at barcode...</p>
+        </div>
+    </div>
+    <!-- ================= TOAST ================= -->
+    <div class="toast" id="toast"></div>
+    <!-- ================= APP LOGIC (JAVASCRIPT) ================= -->
+    <script>
+        // ================= STATE VARIABLES =================
+        const STORAGE_KEYS = { PRODUCTS: 'bsp_products_v3', SETTINGS: 'bsp_settings_v3', THEME: 'bsp_theme' };
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
+        let products = [];
+        let settings = { 
+            alertMonths: 5, 
+            lowStockLimit: 5,
+            wa: '', 
+            email: '', 
+            sheetUrl: '', 
+            token: '', 
+            autoSync: true, 
+            fbConfig: '' 
+        };
+        let editingId = null;
+        
+        // Firebase State
+        let fb = { app: null, db: null, docRef: null, unsub: null, setDoc: null, onSnapshot: null, localAt: 0 };
+        // ================= UTILITY FUNCTIONS =================
+        
+        const generateId = () => {
+            return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+        };
+        const toSafeLower = (val) => {
+            return val === null || val === undefined ? '' : String(val).toLowerCase();
+        };
+        const escapeHtml = (str) => {
+            if (str == null) return '';
+            return String(str).replace(/[&<>"']/g, match => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[match]));
+        };
+        const showToast = (message) => {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+        };
+        // Date Normalization
+        const normalizeExpiry = (expiry) => {
+            if (!expiry) return '';
+            if (typeof expiry === 'string' && /^\d{4}-\d{2}$/.test(expiry)) return expiry;
+            
+            if (typeof expiry === 'string') {
+                const parts = expiry.split('/');
+                if (parts.length === 3) {
+                    let p1 = parseInt(parts[0], 10);
+                    let p2 = parseInt(parts[1], 10);
+                    let y = parseInt(parts[2], 10);
+                    
+                    if (p1 > 12) {
+                        return `${y}-${String(p2).padStart(2, '0')}`;
+                    }
+                    else if (p2 > 12) {
+                        return `${y}-${String(p1).padStart(2, '0')}`;
+                    }
+                    else {
+                        return `${y}-${String(p2).padStart(2, '0')}`;
+                    }
+                }
+            }
+            
+            try {
+                const d = new Date(expiry);
+                if (!isNaN(d.getTime())) {
+                    const y = d.getFullYear();
+                    const m = String(d.getMonth() + 1).padStart(2, '0');
+                    return `${y}-${m}`;
+                }
+            } catch(e) {}
+            
+            const match = String(expiry).match(/(\d{4})-(\d{2})/);
+            if (match) return `${match[1]}-${match[2]}`;
+            return '';
+        };
+        const getCurrentYearMonth = () => {
+            const d = new Date();
+            return { year: d.getFullYear(), month: d.getMonth() + 1 };
+        };
+        const calculateMonthsLeft = (expiryStr) => {
+            const normalized = normalizeExpiry(expiryStr);
+            if (!normalized) return 999;
+            const parts = normalized.split('-');
+            const current = getCurrentYearMonth();
+            return (parseInt(parts[0], 10) - current.year) * 12 + (parseInt(parts[1], 10) - current.month);
+        };
+        const getMonthLabel = (expiryStr) => {
+            const normalized = normalizeExpiry(expiryStr);
+            if (!normalized) return '-';
+            const parts = normalized.split('-');
+            return MONTHS[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+        };
+        const getProductStatus = (product) => {
+            try {
+                const monthsLeft = calculateMonthsLeft(product.expiry);
+                const isLowStock = (parseInt(product.qty, 10) || 0) <= (settings.lowStockLimit || 5);
+                if (monthsLeft < 0) {
+                    return { key: 'expired', text: 'Expired (' + Math.abs(monthsLeft) + ' mo ago)', monthsLeft, isLowStock };
+                }
+                if (monthsLeft === 0) {
+                    return { key: 'expiring', text: 'Expires this month', monthsLeft, isLowStock };
+                }
+                if (monthsLeft <= settings.alertMonths) {
+                    return { key: 'expiring', text: 'Expires in ' + monthsLeft + ' mo', monthsLeft, isLowStock };
+                }
+                return { key: 'ok', text: 'OK (' + monthsLeft + ' mo)', monthsLeft, isLowStock };
+            } catch (e) {
+                return { key: 'ok', text: 'Unknown', monthsLeft: 999, isLowStock: false };
+            }
+        };
+        // ================= STORAGE FUNCTIONS =================
+        
+        const loadData = () => {
+            // Theme Load
+            if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+                document.body.classList.add('dark-mode');
+                const themeBtn = document.getElementById('themeToggle');
+                if (themeBtn) themeBtn.textContent = '☀️';
+            }
+            // Products & Settings Load
+            try {
+                products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS) || '[]');
+                if (!Array.isArray(products)) products = [];
+                products.forEach(p => {
+                    p.expiry = normalizeExpiry(p.expiry);
+                    p.name = p.name == null ? '' : String(p.name);
+                    p.brand = p.brand == null ? '' : String(p.brand);
+                    p.category = p.category == null ? '' : String(p.category);
+                    p.batch = p.batch == null ? '' : String(p.batch);
+                    p.barcode = p.barcode == null ? '' : String(p.barcode);
+                });
+            } catch (e) {
+                products = [];
+            }
+            try {
+                const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
+                settings = Object.assign(settings, savedSettings);
+            } catch (e) {}
+        };
+        const saveData = (skipSync = false) => {
+            products.forEach(p => { 
+                if (!p.updatedAt) p.updatedAt = Date.now(); 
+                p.expiry = normalizeExpiry(p.expiry);
+                p.batch = p.batch == null ? '' : String(p.batch);
+            });
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            
+            if (!skipSync) {
+                scheduleSheetPush();
+                scheduleFirebasePush();
+            }
+        };
+        const saveSettings = () => {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+        };
+        // ================= RENDERING FUNCTIONS =================
+        
+        const renderApp = () => {
+            try {
+                const alertLabel = document.getElementById('alertMonthsLabel');
+                const alertInput = document.getElementById('alertMonths');
+                if (alertLabel) alertLabel.textContent = settings.alertMonths;
+                if (alertInput) alertInput.value = settings.alertMonths;
+                
+                renderStats();
+                renderBanner();
+                renderAlerts();
+                renderFilters();
+                renderAllProducts();
+                renderReportDropdown();
+            } catch (err) {
+                console.error("Render Error:", err);
+            }
+        };
+        const renderStats = () => {
+            try {
+                let expiredCount = 0, expiringCount = 0, healthyCount = 0, lowStockCount = 0;
+                
+                products.forEach(p => {
+                    const status = getProductStatus(p);
+                    if (status.key === 'expired') expiredCount++;
+                    else if (status.key === 'expiring') expiringCount++;
+                    else healthyCount++;
+                    
+                    if (status.isLowStock) lowStockCount++;
+                });
+                const statsContainer = document.getElementById('stats');
+                if (statsContainer) {
+                    statsContainer.innerHTML = `
+                        <div class="stat bad"><span class="n">${expiredCount}</span><span class="l">Expired</span></div>
+                        <div class="stat warn"><span class="n">${expiringCount}</span><span class="l">Expiring ≤ ${settings.alertMonths} months</span></div>
+                        <div class="stat good"><span class="n">${healthyCount}</span><span class="l">Healthy</span></div>
+                        <div class="stat blue"><span class="n">${lowStockCount}</span><span class="l">Low Stock Items</span></div>
+                        <div class="stat"><span class="n">${products.length}</span><span class="l">Total Products</span></div>
+                    `;
+                }
+            } catch(e) {}
+        };
+        const renderBanner = () => {
+            try {
+                const banner = document.getElementById('topBanner');
+                if (!banner) return;
+                
+                const expiredCount = products.filter(p => calculateMonthsLeft(p.expiry) < 0).length;
+                const soonCount = products.filter(p => {
+                    const ml = calculateMonthsLeft(p.expiry);
+                    return ml >= 0 && ml <= settings.alertMonths;
+                }).length;
+                if (!expiredCount && !soonCount) {
+                    banner.classList.remove('show');
+                    return;
+                }
+                banner.classList.add('show');
+                banner.textContent = `⚠️ ${expiredCount} product(s) have expired and ${soonCount} will expire in the next ${settings.alertMonths} months. See list below.`;
+            } catch(e) {}
+        };
+        const generateTableHTML = (list, withActions) => {
+            const header = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th><th>Brand</th><th>Cat.</th><th>Batch</th>
+                            <th>Qty</th><th>Expiry</th><th>Status</th>${withActions ? '<th></th>' : ''}
+                        </tr>
+                    </thead>
+                    <tbody>`;
+            
+            const rows = list.map(p => {
+                const status = getProductStatus(p);
+                const stockTag = status.isLowStock ? `<br><span class="tag low-stock" style="margin-top:4px">Low Stock</span>` : '';
+                
+                return `
+                    <tr>
+                        <td>
+                            <strong>${escapeHtml(p.name)}</strong>
+                            ${p.barcode ? `<br><span style="font-size:11px;color:var(--muted)">${escapeHtml(p.barcode)}</span>` : ''}
+                        </td>
+                        <td>${escapeHtml(p.brand || '-')}</td>
+                        <td>${escapeHtml(p.category || '-')}</td>
+                        <td>${escapeHtml(p.batch || '-')}</td>
+                        <td>${p.qty ?? '-'}</td>
+                        <td>${getMonthLabel(p.expiry)}</td>
+                        <td>
+                            <span class="tag ${status.key}">${status.text}</span>
+                            ${stockTag}
+                        </td>
+                        ${withActions ? `
+                            <td class="actions">
+                                <button onclick="editProduct('${p.id}')">Edit</button>
+                                <button class="danger" onclick="deleteProduct('${p.id}')">Del</button>
+                            </td>
+                        ` : ''}
+                    </tr>`;
+            }).join('');
+            return header + rows + '</tbody></table>';
+        };
+        const renderAlerts = () => {
+            try {
+                const container = document.getElementById('alerts');
+                if (!container) return;
+                
+                const alertRows = products.filter(p => calculateMonthsLeft(p.expiry) <= settings.alertMonths);
+                if (!alertRows.length) {
+                    container.innerHTML = '<p class="empty">✅ No expiry alerts. All products are fine.</p>';
+                    return;
+                }
+                const groupedAlerts = {};
+                alertRows.forEach(p => {
+                    if (!groupedAlerts[p.expiry]) groupedAlerts[p.expiry] = [];
+                    groupedAlerts[p.expiry].push(p);
+                });
+                container.innerHTML = Object.keys(groupedAlerts).sort().map(expiryDate => {
+                    const monthsLeft = calculateMonthsLeft(expiryDate);
+                    const groupClass = monthsLeft < 0 ? 'bad' : 'warn';
+                    const title = monthsLeft < 0 
+                        ? `❌ Expired — ${getMonthLabel(expiryDate)}` 
+                        : `⚠️ ${getMonthLabel(expiryDate)} (in ${monthsLeft} month${monthsLeft === 1 ? '' : 's'})`;
+                    
+                    return `
+                        <div class="group">
+                            <div class="group-head ${groupClass}">
+                                <span>${title}</span>
+                                <span class="pill">${groupedAlerts[expiryDate].length} item(s)</span>
+                            </div>
+                            ${generateTableHTML(groupedAlerts[expiryDate], false)}
+                        </div>`;
+                }).join('');
+            } catch(e) {}
+        };
+        const renderFilters = () => {
+            try {
+                const catSelect = document.getElementById('categoryFilter');
+                const brandSelect = document.getElementById('brandFilter');
+                if (!catSelect || !brandSelect) return;
+                
+                const currentCat = catSelect.value;
+                const currentBrand = brandSelect.value;
+                const categories = [...new Set(products.map(p => String(p.category || '')).filter(Boolean))].sort();
+                const brands = [...new Set(products.map(p => String(p.brand || '')).filter(Boolean))].sort();
+                catSelect.innerHTML = '<option value="">All Categories</option>' + 
+                    categories.map(c => `<option value="${escapeHtml(c)}" ${c===currentCat?'selected':''}>${escapeHtml(c)}</option>`).join('');
+                
+                brandSelect.innerHTML = '<option value="">All Brands</option>' + 
+                    brands.map(b => `<option value="${escapeHtml(b)}" ${b===currentBrand?'selected':''}>${escapeHtml(b)}</option>`).join('');
+            } catch(e) {}
+        };
+        const renderAllProducts = () => {
+            try {
+                const tableContainer = document.getElementById('allTable');
+                if (!tableContainer) return;
+                const searchInput = document.getElementById('search');
+                const statusInput = document.getElementById('statusFilter');
+                const catInput = document.getElementById('categoryFilter');
+                const brandInput = document.getElementById('brandFilter');
+                const query = toSafeLower(searchInput ? searchInput.value : '');
+                const statusFilter = statusInput ? statusInput.value : '';
+                const catFilter = catInput ? catInput.value : '';
+                const brandFilter = brandInput ? brandInput.value : '';
+                
+                const filtered = products.filter(p => {
+                    const status = getProductStatus(p);
+                    
+                    if (statusFilter) {
+                        if (statusFilter === 'low-stock' && !status.isLowStock) return false;
+                        else if (statusFilter !== 'low-stock' && status.key !== statusFilter) return false;
+                    }
+                    
+                    if (catFilter && String(p.category || '') !== catFilter) return false;
+                    if (brandFilter && String(p.brand || '') !== brandFilter) return false;
+                    if (!query) return true;
+                    return [p.name, p.brand, p.category, p.batch, p.barcode]
+                        .map(val => toSafeLower(val))
+                        .join(' ')
+                        .includes(query);
+                }).sort((a, b) => {
+                    return normalizeExpiry(a.expiry).localeCompare(normalizeExpiry(b.expiry));
+                });
+                tableContainer.innerHTML = filtered.length 
+                    ? generateTableHTML(filtered, true) 
+                    : '<p class="empty">No products found.</p>';
+            } catch(e) {}
+        };
+        const renderReportDropdown = () => {
+            try {
+                const select = document.getElementById('reportMonth');
+                if (!select) return;
+                const uniqueMonths = [...new Set(products.map(p => normalizeExpiry(p.expiry)))].filter(Boolean).sort();
+                const currentValue = select.value;
+                
+                select.innerHTML = '<option value="">— select expiry month —</option>' +
+                    uniqueMonths.map(m => `<option value="${m}">${getMonthLabel(m)}</option>`).join('');
+                
+                if (uniqueMonths.includes(currentValue)) select.value = currentValue;
+                renderReportTable();
+            } catch(e) {}
+        };
+        const getReportList = () => {
+            const selectedMonth = document.getElementById('reportMonth') ? document.getElementById('reportMonth').value : '';
+            if (!selectedMonth) return null;
+            return products
+                .filter(p => normalizeExpiry(p.expiry) === selectedMonth)
+                .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        };
+        const renderReportTable = () => {
+            try {
+                const container = document.getElementById('reportTable');
+                if (!container) return;
+                const selectedMonth = document.getElementById('reportMonth').value;
+                
+                if (!selectedMonth) {
+                    container.innerHTML = '<p class="empty no-print">Select expiry month from above.</p>';
+                    return;
+                }
+                const list = getReportList();
+                const printDate = document.getElementById('printDate');
+                if (printDate) printDate.textContent = new Date().toLocaleString();
+                
+                container.innerHTML = list.length
+                    ? `<h3 style="margin:6px 0 10px;font-size:15px">Expiry: ${getMonthLabel(selectedMonth)} — ${list.length} item(s)</h3>` + generateTableHTML(list, false)
+                    : '<p class="empty">No products in this month.</p>';
+            } catch(e) {}
+        };
+        // ================= CRUD OPERATIONS =================
+        
+        const productForm = document.getElementById('productForm');
+        if (productForm) {
+            productForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('f_name').value.trim();
+                const expiry = document.getElementById('f_expiry').value;
+                if (!name || !expiry) return;
+                const productData = {
+                    name,
+                    expiry: normalizeExpiry(expiry),
+                    brand: document.getElementById('f_brand').value.trim(),
+                    category: document.getElementById('f_category').value.trim(),
+                    batch: document.getElementById('f_batch').value.trim(),
+                    barcode: document.getElementById('f_barcode').value.trim(),
+                    qty: parseInt(document.getElementById('f_qty').value, 10) || 0,
+                    updatedAt: Date.now()
+                };
+                if (editingId) {
+                    const index = products.findIndex(p => p.id === editingId);
+                    if (index > -1) products[index] = Object.assign({}, products[index], productData);
+                    showToast('✅ Product updated successfully');
+                    exitEditMode();
+                } else {
+                    products.push(Object.assign({ id: generateId() }, productData));
+                    showToast('✅ Product saved successfully');
+                }
+                saveData();
+                renderApp();
+                e.target.reset();
+                document.getElementById('f_qty').value = 1;
+            });
+        }
+        window.editProduct = (id) => {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            editingId = id;
+            document.getElementById('f_name').value = product.name;
+            document.getElementById('f_brand').value = product.brand || '';
+            document.getElementById('f_category').value = product.category || '';
+            document.getElementById('f_batch').value = product.batch || '';
+            document.getElementById('f_barcode').value = product.barcode || '';
+            document.getElementById('f_qty').value = product.qty ?? 1;
+            document.getElementById('f_expiry').value = normalizeExpiry(product.expiry);
+            
+            document.getElementById('formTitle').textContent = 'Edit Product';
+            document.getElementById('submitBtn').textContent = 'Update Product';
+            document.getElementById('cancelEdit').style.display = 'inline-block';
+            
+            switchTab('add');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        const exitEditMode = () => {
+            editingId = null;
+            document.getElementById('formTitle').textContent = 'Add New Product';
+            document.getElementById('submitBtn').textContent = 'Save Product';
+            document.getElementById('cancelEdit').style.display = 'none';
+        };
+        const cancelEditBtn = document.getElementById('cancelEdit');
+        if (cancelEditBtn) {
+            cancelEditBtn.addEventListener('click', () => {
+                exitEditMode();
+                document.getElementById('productForm').reset();
+                document.getElementById('f_qty').value = 1;
+            });
+        }
+        window.deleteProduct = async (id) => {
+            const product = products.find(p => p.id === id);
+            if (!product || !confirm(`Delete "${product.name}"?`)) return;
+            const tombstone = Object.assign({}, product, { deleted: true, updatedAt: Date.now() });
+            products = products.filter(p => p.id !== id);
+            
+            saveData(true);
+            renderApp();
+            if (settings.sheetUrl) {
+                try { await pushToSheet([tombstone]); } catch (e) {}
+            }
+            pushToFirebase();
+            showToast('🗑 Deleted');
+        };
+        // ================= EXCEL IMPORT & EXPORT LOGIC =================
+        
+        const importExcelBtn = document.getElementById('importExcelBtn');
+        if (importExcelBtn) {
+            importExcelBtn.addEventListener('click', () => {
+                document.getElementById('importExcelFile').click();
+            });
+        }
+        const importExcelFile = document.getElementById('importExcelFile');
+        if (importExcelFile) {
+            importExcelFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const data = new Uint8Array(evt.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        
+                        const firstSheetName = workbook.SheetNames[0];
+                        const worksheet = workbook.Sheets[firstSheetName];
+                        const json = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+                        
+                        if (!Array.isArray(json) || !json.length) {
+                            showToast('Excel file is empty or format is incorrect.');
+                            return;
+                        }
+                        let addedCount = 0;
+                        let updatedCount = 0;
+
+                        json.forEach(row => {
+                            if (!row || typeof row !== 'object') return;
+
+                            const getVal = (keys) => {
+                                for (let key of keys) {
+                                    const needle = toSafeLower(key);
+                                    const foundKey = Object.keys(row).find(k => toSafeLower(k).includes(needle));
+                                    if (foundKey !== undefined && row[foundKey] !== null && row[foundKey] !== '') {
+                                        return row[foundKey];
+                                    }
+                                }
+                                return '';
+                            };
+
+                            const name = getVal(['Product Name', 'Name', 'Item']);
+                            const expiry = getVal(['Expiry', 'Date', 'Exp Date']);
+                            
+                            if (!name || !expiry) return;
+
+                            const pName = String(name ?? '').trim();
+                            const pBatch = String(getVal(['Batch', 'Batch No']) ?? '').trim();
+                            const pBarcode = String(getVal(['Barcode', 'Code']) ?? '').trim();
+                            const pNameLower = toSafeLower(pName);
+                            const pBatchLower = toSafeLower(pBatch);
+
+                            let existingIndex = products.findIndex(p => 
+                                toSafeLower(p.name) === pNameLower && 
+                                toSafeLower(p.batch) === pBatchLower
+                            );
+                            if (existingIndex === -1 && pBarcode) {
+                                existingIndex = products.findIndex(p => String(p.barcode ?? '') === pBarcode);
+                            }
+
+                            const productData = {
+                                name: pName,
+                                brand: String(getVal(['Brand']) ?? '').trim(),
+                                category: String(getVal(['Category', 'Cat']) ?? '').trim(),
+                                batch: pBatch,
+                                qty: parseInt(getVal(['Qty', 'Quantity']), 10) || 0,
+                                barcode: pBarcode,
+                                expiry: normalizeExpiry(expiry),
+                                updatedAt: Date.now()
+                            };
+
+                            if (existingIndex > -1) {
+                                products[existingIndex] = Object.assign({}, products[existingIndex], productData);
+                                updatedCount++;
+                            } else {
+                                products.push(Object.assign({ id: generateId() }, productData));
+                                addedCount++;
+                            }
+                        });
+
+                        if (addedCount > 0 || updatedCount > 0) {
+                            saveData();
+                            renderApp();
+                            showToast(`✅ ${addedCount} added, and ${updatedCount} updated!`);
+                        } else {
+                            showToast('❌ No valid products found. Please check headings.');
+                        }
+                    } catch (err) {
+                        console.error("Excel Error:", err);
+                        alert('Error reading Excel file: ' + (err && err.message ? err.message : String(err)));
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+                e.target.value = '';
+            });
+        }
+        function exportToExcel(list, filename) {
+            if (typeof XLSX === 'undefined') {
+                alert('Excel library not loaded. Please check your internet connection.');
+                return;
+            }
+            const exportData = list.map(p => ({
+                'Product Name': p.name,
+                'Brand': p.brand,
+                'Category': p.category,
+                'Batch': p.batch,
+                'Qty': p.qty,
+                'Expiry': getMonthLabel(p.expiry),
+                'Barcode': p.barcode,
+                'Status': getProductStatus(p).text
+            }));
+            
+            const ws = XLSX.utils.json_to_sheet(exportData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Products");
+            XLSX.writeFile(wb, filename);
+        }
+        const exportExcelReport = document.getElementById('exportExcelReport');
+        if (exportExcelReport) {
+            exportExcelReport.addEventListener('click', () => {
+                const list = getReportList();
+                if (!list) { showToast('Please select a month first'); return; }
+                exportToExcel(list, 'expiry_' + document.getElementById('reportMonth').value + '.xlsx');
+            });
+        }
+        // ================= BARCODE SCANNER =================
+        
+        const scanModal = document.getElementById('scanModal');
+        const scanVideo = document.getElementById('scanVideo');
+        let scanStream = null;
+        let isScanning = false;
+        const scanBtn = document.getElementById('scanBtn');
+        if (scanBtn) scanBtn.addEventListener('click', startScanner);
+        
+        const scanClose = document.getElementById('scanClose');
+        if (scanClose) scanClose.addEventListener('click', stopScanner);
+        async function startScanner() {
+            if (!('BarcodeDetector' in window)) {
+                alert('Barcode scanning is not supported in this browser.\nPlease use Chrome (Android) or type the barcode manually.');
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Camera not available. Please host the app on HTTPS (camera is blocked on file://).');
+                return;
+            }
+            try {
+                scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                scanVideo.srcObject = scanStream;
+                await scanVideo.play();
+                scanModal.classList.add('show');
+                isScanning = true;
+                
+                const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
+                
+                const scanLoop = async () => {
+                    if (!isScanning) return;
+                    try {
+                        const codes = await detector.detect(scanVideo);
+                        if (codes && codes.length) {
+                            const scannedValue = codes[0].rawValue;
+                            document.getElementById('f_barcode').value = scannedValue;
+                            
+                            const existing = products.find(p => String(p.barcode ?? '') === String(scannedValue));
+                            if (existing) {
+                                showToast('This product already exists: ' + existing.name);
+                            } else {
+                                showToast('✅ Barcode: ' + scannedValue);
+                            }
+                            stopScanner();
+                            return;
+                        }
+                    } catch (e) {}
+                    requestAnimationFrame(scanLoop);
+                };
+                scanLoop();
+            } catch (err) {
+                alert('Camera error: ' + err.message + '\n\nNote: Hosting on HTTPS is required.');
+            }
+        }
+        function stopScanner() {
+            isScanning = false;
+            if (scanModal) scanModal.classList.remove('show');
+            if (scanStream) {
+                scanStream.getTracks().forEach(track => track.stop());
+                scanStream = null;
+            }
+            if (scanVideo) scanVideo.srcObject = null;
+        }
+        // ================= GOOGLE SHEETS SYNC =================
+        
+        const setSheetStatus = (msg) => {
+            const el = document.getElementById('sheetStatus');
+            if (el) el.textContent = msg;
+        };
+        async function pushToSheet(items) {
+            if (!settings.sheetUrl) return;
+            const payload = { action: 'push', token: settings.token, products: items || products };
+            await fetch(settings.sheetUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+        }
+        function pullFromSheet() {
+            return new Promise((resolve, reject) => {
+                if (!settings.sheetUrl) return reject(new Error('Sheet URL missing'));
+                const callbackName = 'bspcb_' + Math.random().toString(36).substring(2);
+                const url = settings.sheetUrl + (settings.sheetUrl.includes('?') ? '&' : '?') +
+                    'action=pull&token=' + encodeURIComponent(settings.token) +
+                    '&callback=' + callbackName + '&t=' + Date.now();
+                
+                const script = document.createElement('script');
+                const timeout = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Timeout — Please check URL/Token'));
+                }, 25000);
+                function cleanup() {
+                    clearTimeout(timeout);
+                    try { delete window[callbackName]; } catch (e) {}
+                    script.remove();
+                }
+                window[callbackName] = (res) => {
+                    cleanup();
+                    if (res && res.ok) {
+                        const normalizedProducts = (res.products || []).map(p => {
+                            p.expiry = normalizeExpiry(p.expiry);
+                            p.batch = p.batch == null ? '' : String(p.batch);
+                            return p;
+                        });
+                        resolve(normalizedProducts);
+                    }
+                    else reject(new Error((res && res.error) || 'Server error'));
+                };
+                
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('Failed to connect to Sheet'));
+                };
+                script.src = url;
+                document.body.appendChild(script);
+            });
+        }
+        async function syncSheets(silent = false) {
+            if (!settings.sheetUrl) {
+                if (!silent) showToast('Please enter Sheet URL in Settings first');
+                return;
+            }
+            
+            setSheetStatus('🔄 Syncing...');
+            try {
+                await pushToSheet();
+                await new Promise(r => setTimeout(r, 1200));
+                const remoteProducts = await pullFromSheet();
+                products = remoteProducts.filter(p => !p.deleted);
+                
+                saveData(true);
+                renderApp();
+                setSheetStatus('✅ Synced — ' + new Date().toLocaleTimeString());
+                if (!silent) showToast('✅ Cloud sync complete');
+            } catch (e) {
+                setSheetStatus('❌ ' + e.message);
+                if (!silent) showToast('Sync failed: ' + e.message);
+            }
+        }
+        let sheetTimer = null;
+        function scheduleSheetPush() {
+            if (!settings.sheetUrl || !settings.autoSync) return;
+            clearTimeout(sheetTimer);
+            sheetTimer = setTimeout(() => syncSheets(true), 1800);
+        }
+        const saveSheet = document.getElementById('saveSheet');
+        if (saveSheet) {
+            saveSheet.addEventListener('click', () => {
+                settings.sheetUrl = document.getElementById('s_sheet').value.trim();
+                settings.token = document.getElementById('s_token').value.trim();
+                settings.autoSync = document.getElementById('s_auto').checked;
+                saveSettings();
+                showToast('✅ Saved');
+                setSheetStatus('Settings saved.');
+            });
+        }
+        const syncNow = document.getElementById('syncNow');
+        if (syncNow) syncNow.addEventListener('click', () => syncSheets(false));
+        
+        const pullNow = document.getElementById('pullNow');
+        if (pullNow) {
+            pullNow.addEventListener('click', async () => {
+                setSheetStatus('⬇ Pulling...');
+                try {
+                    const remote = await pullFromSheet();
+                    products = remote.filter(p => !p.deleted);
+                    saveData(true);
+                    renderApp();
+                    setSheetStatus('✅ Pulled ' + products.length + ' products');
+                } catch (e) {
+                    setSheetStatus('❌ ' + e.message);
+                }
+            });
+        }
+        // ================= FIREBASE SYNC =================
+        
+        const setFbStatus = (msg) => {
+            const el = document.getElementById('fbStatus');
+            if (el) el.textContent = msg;
+        };
+        async function connectFirebase() {
+            if (!settings.fbConfig) {
+                showToast('Please paste Firebase config');
+                return;
+            }
+            let config;
+            try {
+                config = JSON.parse(settings.fbConfig);
+            } catch (e) {
+                showToast('Config is not valid JSON');
+                return;
+            }
+            try {
+                const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+                
+                if (fb.unsub) fb.unsub();
+                
+                fb.app = appMod.initializeApp(config);
+                fb.db = fsMod.getFirestore(fb.app);
+                fb.docRef = fsMod.doc(fb.db, 'stores', config.storeId || 'bashir-sons-shahkam');
+                fb.setDoc = fsMod.setDoc;
+                
+                fb.unsub = fsMod.onSnapshot(fb.docRef, (snap) => {
+                    if (!snap.exists()) {
+                        pushToFirebase(true);
+                        return;
+                    }
+                    const data = snap.data();
+                    if (data.updatedAt && data.updatedAt === fb.localAt) return;
+                    
+                    products = (data.products || []).filter(p => !p.deleted).map(p => {
+                        p.expiry = normalizeExpiry(p.expiry);
+                        p.batch = p.batch == null ? '' : String(p.batch);
+                        return p;
+                    });
+                    saveData(true);
+                    renderApp();
+                    setFbStatus('✅ Realtime connected — ' + new Date().toLocaleTimeString());
+                });
+                
+                setFbStatus('✅ Connected. Waiting for data...');
+                localStorage.setItem('bsp_fb_on', '1');
+            } catch (e) {
+                setFbStatus('❌ ' + e.message);
+                showToast('Firebase error: ' + e.message);
+            }
+        }
+        let fbTimer = null;
+        function scheduleFirebasePush() {
+            if (!fb.db) return;
+            clearTimeout(fbTimer);
+            fbTimer = setTimeout(() => pushToFirebase(), 1200);
+        }
+        async function pushToFirebase() {
+            if (!fb.db || !fb.setDoc || !fb.docRef) return;
+            const timestamp = Date.now();
+            fb.localAt = timestamp;
+            try {
+                await fb.setDoc(fb.docRef, { products, updatedAt: timestamp });
+            } catch (e) {
+                setFbStatus('❌ Write failed: ' + e.message);
+            }
+        }
+        const saveFb = document.getElementById('saveFb');
+        if (saveFb) {
+            saveFb.addEventListener('click', () => {
+                settings.fbConfig = document.getElementById('s_fb').value.trim();
+                saveSettings();
+                connectFirebase();
+            });
+        }
+        const stopFb = document.getElementById('stopFb');
+        if (stopFb) {
+            stopFb.addEventListener('click', () => {
+                if (fb.unsub) fb.unsub();
+                fb = { app: null, db: null, docRef: null, unsub: null, setDoc: null, onSnapshot: null, localAt: 0 };
+                localStorage.removeItem('bsp_fb_on');
+                setFbStatus('Disconnected.');
+            });
+        }
+        // ================= EXPORT / IMPORT / SHARE =================
+        
+        function downloadFile(filename, text, mimeType) {
+            const blob = new Blob(['\ufeff' + text], { type: mimeType || 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+                a.remove();
+            }, 500);
+        }
+        function convertToCSV(list) {
+            const header = ['Product', 'Brand', 'Category', 'Batch', 'Barcode', 'Qty', 'Expiry', 'Status'];
+            const rows = list.map(p => [
+                p.name, p.brand, p.category, p.batch, p.barcode, p.qty, getMonthLabel(p.expiry), getProductStatus(p).text
+            ]);
+            return [header, ...rows].map(row => 
+                row.map(cell => `"${String(cell == null ? '' : cell).replace(/"/g, '""')}"`).join(',')
+            ).join('\r\n');
+        }
+        const exportAll = document.getElementById('exportAll');
+        if (exportAll) {
+            exportAll.addEventListener('click', () => {
+                downloadFile('bsp_all_products_' + new Date().toISOString().slice(0, 10) + '.csv', convertToCSV(products), 'text/csv;charset=utf-8');
+            });
+        }
+        const exportReport = document.getElementById('exportReport');
+        if (exportReport) {
+            exportReport.addEventListener('click', () => {
+                const list = getReportList();
+                if (!list) {
+                    showToast('Please select a month first');
+                    return;
+                }
+                downloadFile('expiry_' + document.getElementById('reportMonth').value + '.csv', convertToCSV(list), 'text/csv;charset=utf-8');
+            });
+        }
+        const printReport = document.getElementById('printReport');
+        if (printReport) printReport.addEventListener('click', () => window.print());
+        function generateReportText() {
+            const list = getReportList();
+            const selectedMonth = document.getElementById('reportMonth') ? document.getElementById('reportMonth').value : '';
+            if (!list) {
+                showToast('Please select a month first');
+                return null;
+            }
+            
+            let text = `*Bashir Sons Pharmacy — Shahkam, Lahore*\n*Cosmetics Expiry Report*\nExpiry Month: ${getMonthLabel(selectedMonth)}\nTotal: ${list.length} item(s)\n\n`;
+            list.forEach((p, i) => {
+                text += `${i + 1}. ${p.name}${p.brand ? ' (' + p.brand + ')' : ''} — Batch: ${p.batch || '-'} — Qty: ${p.qty ?? '-'} — Exp: ${getMonthLabel(p.expiry)}\n`;
+            });
+            text += `\nGenerated: ${new Date().toLocaleString()}`;
+            return text;
+        }
+        const waReport = document.getElementById('waReport');
+        if (waReport) {
+            waReport.addEventListener('click', () => {
+                const text = generateReportText();
+                if (!text) return;
+                const phone = (settings.wa || '').replace(/\D/g, '');
+                window.open('https://wa.me/' + (phone ? phone : '') + '?text=' + encodeURIComponent(text), '_blank');
+            });
+        }
+        const mailReport = document.getElementById('mailReport');
+        if (mailReport) {
+            mailReport.addEventListener('click', () => {
+                const text = generateReportText();
+                if (!text) return;
+                const selectedMonth = document.getElementById('reportMonth').value;
+                window.location.href = 'mailto:' + (settings.email || '') +
+                    '?subject=' + encodeURIComponent('Cosmetics Expiry Report — ' + getMonthLabel(selectedMonth)) +
+                    '&body=' + encodeURIComponent(text.replace(/\*/g, ''));
+            });
+        }
+        const exportJson = document.getElementById('exportJson');
+        if (exportJson) {
+            exportJson.addEventListener('click', () => {
+                downloadFile('bsp_backup_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(products, null, 2), 'application/json');
+            });
+        }
+        const importBtn = document.getElementById('importBtn');
+        if (importBtn) importBtn.addEventListener('click', () => document.getElementById('importFile').click());
+        
+        const importFile = document.getElementById('importFile');
+        if (importFile) {
+            importFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!Array.isArray(data)) throw new Error('Invalid format');
+                        if (!confirm('Restore ' + data.length + ' products? Current data will be replaced.')) return;
+                        
+                        products = data.map(p => {
+                            p.expiry = normalizeExpiry(p.expiry);
+                            p.batch = p.batch == null ? '' : String(p.batch);
+                            return p;
+                        });
+                        saveData();
+                        renderApp();
+                        showToast('✅ Restore successful');
+                    } catch (err) {
+                        alert('❌ Invalid backup file');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+        }
+        const clearAll = document.getElementById('clearAll');
+        if (clearAll) {
+            clearAll.addEventListener('click', () => {
+                if (!products.length) {
+                    showToast('Data is already empty');
+                    return;
+                }
+                if (!confirm('Delete all data? Have you taken a backup?')) return;
+                products = [];
+                saveData();
+                renderApp();
+                showToast('🗑 Cleared');
+            });
+        }
+        // ================= SETTINGS & FILTERS =================
+        
+        const saveBasic = document.getElementById('saveBasic');
+        if (saveBasic) {
+            saveBasic.addEventListener('click', () => {
+                const alertInput = parseInt(document.getElementById('s_alert').value, 10);
+                settings.alertMonths = (isNaN(alertInput) || alertInput < 1) ? 5 : Math.min(alertInput, 24);
+                
+                const lowStockInput = parseInt(document.getElementById('s_low_stock').value, 10);
+                settings.lowStockLimit = (isNaN(lowStockInput) || lowStockInput < 1) ? 5 : lowStockInput;
+                settings.wa = document.getElementById('s_wa').value.trim();
+                settings.email = document.getElementById('s_email').value.trim();
+                
+                saveSettings();
+                renderApp();
+                showToast('✅ Settings saved');
+            });
+        }
+        const alertMonthsInput = document.getElementById('alertMonths');
+        if (alertMonthsInput) {
+            alertMonthsInput.addEventListener('change', function() {
+                const val = parseInt(this.value, 10);
+                settings.alertMonths = (isNaN(val) || val < 1) ? 5 : Math.min(val, 24);
+                saveSettings();
+                renderApp();
+            });
+        }
+        const searchInput = document.getElementById('search');
+        if (searchInput) searchInput.addEventListener('input', renderAllProducts);
+        
+        const statusFilter = document.getElementById('statusFilter');
+        if (statusFilter) statusFilter.addEventListener('change', renderAllProducts);
+        
+        const categoryFilter = document.getElementById('categoryFilter');
+        if (categoryFilter) categoryFilter.addEventListener('change', renderAllProducts);
+        
+        const brandFilter = document.getElementById('brandFilter');
+        if (brandFilter) brandFilter.addEventListener('change', renderAllProducts);
+        
+        const reportMonth = document.getElementById('reportMonth');
+        if (reportMonth) reportMonth.addEventListener('change', renderReportTable);
+        // ================= TABS & PWA =================
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'tab-' + tabName));
+        }
+        
+        document.querySelectorAll('.tab').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+                localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+            });
+        }
+        let deferredPrompt = null;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('installBtn');
+            if (installBtn) installBtn.style.display = 'inline-block';
+        });
+        
+        const installBtn = document.getElementById('installBtn');
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPrompt) {
+                    showToast('Use browser menu to "Add to Home Screen"');
+                    return;
+                }
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installBtn.style.display = 'none';
+            });
+        }
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+        // ================= INITIALIZATION =================
+        
+        (function init() {
+            loadData();
+            
+            const today = new Date();
+            const todayLabel = document.getElementById('todayLabel');
+            if (todayLabel) todayLabel.textContent = 'Today: ' + today.getDate() + ' ' + MONTHS[today.getMonth()] + ' ' + today.getFullYear();
+            const s_alert = document.getElementById('s_alert');
+            if (s_alert) s_alert.value = settings.alertMonths;
+            
+            const s_low_stock = document.getElementById('s_low_stock');
+            if (s_low_stock) s_low_stock.value = settings.lowStockLimit || 5;
+            const s_wa = document.getElementById('s_wa');
+            if (s_wa) s_wa.value = settings.wa || '';
+            const s_email = document.getElementById('s_email');
+            if (s_email) s_email.value = settings.email || '';
+            const s_sheet = document.getElementById('s_sheet');
+            if (s_sheet) s_sheet.value = settings.sheetUrl || '';
+            const s_token = document.getElementById('s_token');
+            if (s_token) s_token.value = settings.token || '';
+            const s_auto = document.getElementById('s_auto');
+            if (s_auto) s_auto.checked = !!settings.autoSync;
+            const s_fb = document.getElementById('s_fb');
+            if (s_fb) s_fb.value = settings.fbConfig || '';
+            renderApp();
+            if (localStorage.getItem('bsp_fb_on') === '1' && settings.fbConfig) {
+                connectFirebase();
+            }
+            if (settings.sheetUrl && settings.autoSync) {
+                syncSheets(true);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ============================================================
+   BASHIR SONS PHARMACY — GOOGLE SHEETS BACKEND
+   Setup:
+   1. sheets.google.com → nayi sheet banayein → Extensions → Apps Script
+   2. Yeh poora code paste karein
+   3. Neeche CONFIG edit karein (TOKEN, EMAIL, WHATSAPP)
+   4. Deploy → New deployment → Web app
+        Execute as: Me
+        Who has access: Anyone
+   5. URL copy karke app ki Settings mein dalein
+   6. Auto email ke liye: Run karein function "installDailyTrigger" ek dafa
+   ============================================================ */
+
+const CONFIG = {
+  TOKEN: 'zxcvasdf4567',            // ← apna secret token (app mein bhi same)
+  MANAGER_EMAIL: 'ahsanhanif657@gmail.com', // ← manager ka email
+  ALERT_MONTHS: 5,                    // expiry se kitne mahine pehle email
+  WHATSAPP_PHONE: '',                 // optional: '923001234567'
+  CALLMEBOT_KEY: ''                   // optional: callmebot.com se free key
+};
+
+const SHEET_NAME = 'Products';
+const HEADERS = ['id','name','brand','category','batch','barcode','qty','expiry','updatedAt','deleted'];
+
+/* ---------- sheet helpers ---------- */
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function readAll_() {
+  const sh = getSheet_();
+  const values = sh.getDataRange().getValues();
+  if (values.length < 2) return [];
+  return values.slice(1)
+    .filter(r => r[0])
+    .map(r => ({
+      id: String(r[0]), name: r[1], brand: r[2], category: r[3], batch: r[4],
+      barcode: r[5], qty: Number(r[6]) || 0, expiry: String(r[7]),
+      updatedAt: Number(r[8]) || 0, deleted: r[9] === true || r[9] === 'TRUE'
+    }));
+}
+
+function writeAll_(rows) {
+  const sh = getSheet_();
+  sh.clearContents();
+  sh.appendRow(HEADERS);
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, HEADERS.length).setValues(
+      rows.map(p => [p.id, p.name, p.brand, p.category, p.batch, p.barcode,
+                     p.qty, p.expiry, p.updatedAt, !!p.deleted])
+    );
+  }
+}
+
+function merge_(incoming) {
+  const existing = readAll_();
+  const map = {};
+  existing.forEach(p => map[p.id] = p);
+  incoming.forEach(p => {
+    const old = map[p.id];
+    if (!old || (p.updatedAt || 0) >= (old.updatedAt || 0)) map[p.id] = p;
+  });
+  const merged = Object.keys(map).map(k => map[k]);
+  writeAll_(merged);
+  return merged;
+}
+
+/* ---------- JSONP helper ---------- */
+function reply_(obj, callback) {
+  const json = JSON.stringify(obj);
+  if (callback) {
+    return ContentService.createTextOutput(callback + '(' + json + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- GET = pull ---------- */
+function doGet(e) {
+  const p = e.parameter || {};
+  const cb = p.callback || '';
+  try {
+    if (p.token !== CONFIG.TOKEN) return reply_({ok:false, error:'Invalid token'}, cb);
+    const all = readAll_();
+    const active = all.filter(x => !x.deleted);
+    return reply_({ok:true, count: active.length, products: active}, cb);
+  } catch (err) {
+    return reply_({ok:false, error: err.message}, cb);
+  }
+}
+
+/* ---------- POST = push ---------- */
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.token !== CONFIG.TOKEN) return reply_({ok:false, error:'Invalid token'});
+    if (body.action === 'push') {
+      merge_(body.products || []);
+      return reply_({ok:true, saved: (body.products || []).length});
+    }
+    return reply_({ok:false, error:'Unknown action'});
+  } catch (err) {
+    return reply_({ok:false, error: err.message});
+  }
+}
+
+/* ---------- AUTO EMAIL / WHATSAPP ALERT ---------- */
+function dailyAlert() {
+  const all = readAll_().filter(p => !p.deleted);
+  const today = new Date();
+  const nowM = today.getFullYear() * 12 + today.getMonth() + 1;
+
+  const expired = [], soon = [];
+  all.forEach(p => {
+    const parts = String(p.expiry).split('-');
+    if (parts.length < 2) return;
+    const pm = Number(parts[0]) * 12 + Number(parts[1]);
+    const diff = pm - nowM;
+    if (diff < 0) expired.push({p, diff});
+    else if (diff <= CONFIG.ALERT_MONTHS) soon.push({p, diff});
+  });
+
+  if (!expired.length && !soon.length) return;
+
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const label = ym => { const s = String(ym).split('-'); return MON[Number(s[1])-1] + ' ' + s[0]; };
+
+  let html = '<h2>Bashir Sons Pharmacy — Cosmetics Expiry Alert</h2>' +
+             '<p>Date: ' + today.toDateString() + '</p>';
+
+  if (expired.length) {
+    html += '<h3 style="color:#c62828">❌ Expired (' + expired.length + ')</h3><ul>';
+    expired.forEach(o => html += '<li><b>' + o.p.name + '</b> — ' + (o.p.brand || '') +
+      ' — Batch: ' + (o.p.batch || '-') + ' — Qty: ' + o.p.qty +
+      ' — Expired: ' + label(o.p.expiry) + '</li>');
+    html += '</ul>';
+  }
+  if (soon.length) {
+    html += '<h3 style="color:#b26a00">⚠️ Expiring within ' + CONFIG.ALERT_MONTHS +
+            ' months (' + soon.length + ')</h3><ul>';
+    soon.sort((a,b) => a.diff - b.diff).forEach(o => html += '<li><b>' + o.p.name +
+      '</b> — ' + (o.p.brand || '') + ' — Batch: ' + (o.p.batch || '-') +
+      ' — Qty: ' + o.p.qty + ' — Expiry: ' + label(o.p.expiry) +
+      ' (' + o.diff + ' month' + (o.diff === 1 ? '' : 's') + ' left)</li>');
+    html += '</ul>';
+  }
+  html += '<p>— Bashir Sons Pharmacy, Shahkam Lahore | Cosmetics Section</p>';
+
+  MailApp.sendEmail({
+    to: CONFIG.MANAGER_EMAIL,
+    subject: 'Cosmetics Expiry Alert — ' + expired.length + ' expired, ' + soon.length + ' expiring',
+    htmlBody: html
+  });
+
+  if (CONFIG.WHATSAPP_PHONE && CONFIG.CALLMEBOT_KEY) {
+    const txt = 'BSP Expiry Alert: ' + expired.length + ' expired, ' + soon.length +
+                ' expiring in ' + CONFIG.ALERT_MONTHS + ' months. Details email mein dekhein.';
+    try {
+      UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' +
+        CONFIG.WHATSAPP_PHONE + '&text=' + encodeURIComponent(txt) +
+        '&apikey=' + CONFIG.CALLMEBOT_KEY);
+    } catch (e) {}
+  }
+}
+
+function installDailyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === 'dailyAlert') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('dailyAlert').timeBased().everyDays(1).atHour(8).create();
+  Logger.log('Daily 8am trigger installed ✅');
+}
+
+/* ---------- Testing ---------- */
+function testAlert() { dailyAlert(); Logger.log('Test email sent ✅'); }

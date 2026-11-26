@@ -1,0 +1,25 @@
+{
+  "name": "Bashir Sons Cosmetics Expiry Tracker",
+  "short_name": "BS Expiry",
+  "description": "Cosmetics expiry tracking for Bashir Sons Pharmacy, Shahkam Lahore",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3f1",
+  "theme_color": "#0d7a5f",
+  "icons": [
+    {
+      "src": "wps.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "wps.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
